@@ -1,0 +1,27 @@
+services:
+  my-cool-app:
+    container_name: my-cool-app_DEV
+    domainname: campfire-on-the-wall
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - 5174:5174
+      - 3002:3002
+    environment:
+      - NODE_ENV=development
+      - FRONTEND_URL=http://localhost:5174 # use local host if not yet exposed
+      #- FRONTEND_URL=https://dev.campfire-on-the-wall.com # use actual domain when exposed
+      - VITE_TEST_VARIABLE='Im a test variable'
+    volumes:
+      # To develop and enable hot reload
+      - ./frontend:/app/frontend
+      - ./backend:/app/backend
+    networks:
+      campfire-on-the-wall-net:
+        ipv4_address: 10.1.0.158
+networks:
+  campfire-on-the-wall-net:
+    name: campfire-on-the-wall-net
+    external: true

@@ -1,0 +1,22 @@
+services:
+  my-cool-app:
+    container_name: my-cool-app_DEV
+    domainname: campfire-on-the-wall
+    restart: unless-stopped
+    build:
+      context: .                 
+      dockerfile: Dockerfile    
+    ports:
+      - 3002:3002
+    environment:
+      - NODE_ENV=production
+      - FRONTEND_URL=https://dev.campfire-on-the-wall.com
+      - VITE_TEST_VARIABLE='Im a test variable'
+    volumes:
+    networks:
+      campfire-on-the-wall-net:
+        ipv4_address: 10.1.0.158
+networks:
+  campfire-on-the-wall-net:
+    name: campfire-on-the-wall-net
+    external: true
